@@ -2,31 +2,56 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-Currently, two official plugins are available:
+## Запуск проекта (Getting Started)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### 1. Установка зависимостей (Install dependencies)
 
-## React Compiler
+Перед запуском проекта убедитесь, что у вас установлен [Node.js](https://nodejs.org/). Затем выполните команду:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### 2. Запуск сервера для разработки (Development server)
+
+Чтобы запустить локальный сервер разработки с горячей перезагрузкой (HMR):
+
+```bash
+npm run dev
+```
+
+После выполнения команды откройте адрес, указанный в терминале (обычно `http://localhost:5173`).
+
+### 3. Сборка проекта для продакшена (Production Build)
+
+Чтобы собрать проект:
+
+```bash
+npm run build
+```
+
+Скомпилированные файлы будут находиться в директории `dist/`.
+
+### 4. Предпросмотр сборки (Preview)
+
+Чтобы локально протестировать собранную продакшен-версию:
+
+```bash
+npm run preview
+```
+
+### 5. Запуск тестов (Tests)
+
+Для запуска модульных тестов с помощью Vitest:
+
+```bash
+npm test
+```
+
+### 6. Линтинг (Linter)
+
+Для проверки кода с помощью Oxlint:
+
+```bash
+npm run lint
+```
