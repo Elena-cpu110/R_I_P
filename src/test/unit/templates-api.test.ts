@@ -102,7 +102,7 @@ describe("templates API", () => {
     expect(fetchMock.mock.calls[0][1].method).toBe("DELETE");
   });
 
-  it("updateTemplate sends PUT request with correct data", async () => {
+  it("updateTemplate sends PATCH request with correct data", async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: () => Promise.resolve(mockTemplates[0]),
@@ -119,10 +119,11 @@ describe("templates API", () => {
       isPublic: false,
     });
 
-    expect(fetchMock.mock.calls[0][1].method).toBe("PUT");
+    expect(fetchMock.mock.calls[0][1].method).toBe("PATCH");
     const body = JSON.parse(fetchMock.mock.calls[0][1].body);
     expect(body.title).toBe("Updated");
     expect(body.isPublic).toBe(false);
+    expect(body.authorId).toBeUndefined();
   });
 
   it("getTemplate returns a specific template", async () => {

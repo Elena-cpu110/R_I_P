@@ -13,19 +13,27 @@ export default function DashboardPage() {
   const { user } = useAuth();
   const [templates, setTemplates] = useState<Template[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [deleteError, setDeleteError] = useState("");
 
   useEffect(() => {
-    if (user) {
-      getUserTemplates(user.id)
-        .then(setTemplates)
-        .finally(() => setLoading(false));
-    }
+    if (!user) return;
+
+    getUserTemplates(user.id)
+      .then(setTemplates)
+      .catch(() => setError("Не удалось загрузить шаблоны"))
+      .finally(() => setLoading(false));
   }, [user]);
 
   const handleDelete = async (id: string) => {
     if (!confirm("Удалить этот шаблон?")) return;
-    await deleteTemplate(id);
-    setTemplates((prev) => prev.filter((t) => t.id !== id));
+    setDeleteError("");
+    try {
+      await deleteTemplate(id);
+      setTemplates((prev) => prev.filter((t) => t.id !== id));
+    } catch {
+      setDeleteError("Не удалось удалить шаблон");
+    }
   };
 
   return (
@@ -48,6 +56,14 @@ export default function DashboardPage() {
             Мои шаблоны
           </h2>
 
+          {error && (
+            <p className="mb-4 text-red-600" role="alert">{error}</p>
+          )}
+
+          {deleteError && (
+            <p className="mb-4 text-red-600" role="alert">{deleteError}</p>
+          )}
+
           {loading && (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="status">
               {[1, 2].map((i) => (
@@ -56,7 +72,7 @@ export default function DashboardPage() {
             </div>
           )}
 
-          {!loading && templates.length === 0 && (
+          {!loading && !error && templates.length === 0 && (
             <div className="rounded-xl border border-dashed border-gray-300 p-12 text-center">
               <p className="text-gray-500 mb-4">У вас пока нет шаблонов</p>
               <Button href="/dashboard/templates/new">

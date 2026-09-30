@@ -18,7 +18,8 @@ server.post("/auth/login", (req, res) => {
     return res.status(401).json({ message: "Неверный email или пароль" });
   }
 
-  const { password: _, ...safeUser } = user;
+  const { password: _pw, ...safeUser } = user;
+  void _pw;
   res.json({ user: safeUser, token: `token-${user.id}-${Date.now()}` });
 });
 
@@ -39,7 +40,8 @@ server.post("/auth/register", (req, res) => {
   };
 
   db.get("users").push(newUser).write();
-  const { password: _, ...safeUser } = newUser;
+  const { password: _pw, ...safeUser } = newUser;
+  void _pw;
   res.status(201).json({ user: safeUser, token: `token-${newUser.id}-${Date.now()}` });
 });
 
@@ -50,7 +52,12 @@ server.get("/auth/me", (req, res) => {
   }
 
   const token = authHeader.slice(7);
-  const userId = token.split("-")[1];
+  // token-{id}-{timestamp} — id может содержать дефисы, timestamp в конце
+  const parts = token.split("-");
+  if (parts[0] !== "token" || parts.length < 3) {
+    return res.status(401).json({ message: "Не авторизован" });
+  }
+  const userId = parts.slice(1, -1).join("-");
   const db = router.db;
   const user = db.get("users").find({ id: userId }).value();
 
@@ -58,8 +65,14 @@ server.get("/auth/me", (req, res) => {
     return res.status(401).json({ message: "Не авторизован" });
   }
 
-  const { password: _, ...safeUser } = user;
+  const { password: _pw, ...safeUser } = user;
+  void _pw;
   res.json(safeUser);
+});
+
+// Не отдаём /users с паролями через json-server
+server.use("/users", (_req, res) => {
+  res.status(404).json({ message: "Not found" });
 });
 
 server.use(router);

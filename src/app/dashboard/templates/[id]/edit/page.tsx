@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { TemplateForm } from "@/components/templates/TemplateForm";
+import { useAuth } from "@/lib/auth/context";
 import { getTemplate } from "@/lib/api/templates";
 import { Template } from "@/types";
 import { Button } from "@/components/ui/Button";
@@ -11,16 +12,25 @@ import { Button } from "@/components/ui/Button";
 export default function EditTemplatePage() {
   const params = useParams();
   const id = params.id as string;
+  const { user } = useAuth();
   const [template, setTemplate] = useState<Template | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    if (!user) return;
+
     getTemplate(id)
-      .then(setTemplate)
+      .then((data) => {
+        if (data.authorId !== user.id) {
+          setError("Нет доступа к этому шаблону");
+          return;
+        }
+        setTemplate(data);
+      })
       .catch(() => setError("Шаблон не найден"))
       .finally(() => setLoading(false));
-  }, [id]);
+  }, [id, user]);
 
   return (
     <ProtectedRoute>

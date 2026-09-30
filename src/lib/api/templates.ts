@@ -23,6 +23,10 @@ export async function getUserTemplates(userId: string): Promise<Template[]> {
 
 export async function createTemplate(data: TemplateFormData): Promise<Template> {
   const user = getStoredUser();
+  if (!user) {
+    throw new Error("Необходима авторизация для создания шаблона");
+  }
+
   const tags = data.tags
     ? data.tags.split(",").map((t) => t.trim()).filter(Boolean)
     : [];
@@ -30,8 +34,8 @@ export async function createTemplate(data: TemplateFormData): Promise<Template> 
   return api.post<Template>("/templates", {
     ...data,
     tags,
-    authorId: user?.id || "1",
-    authorName: user?.name || "Аноним",
+    authorId: user.id,
+    authorName: user.name,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   });
@@ -45,7 +49,8 @@ export async function updateTemplate(
     ? data.tags.split(",").map((t) => t.trim()).filter(Boolean)
     : [];
 
-  return api.put<Template>(`/templates/${id}`, {
+  // PATCH — чтобы не затереть authorId/authorName/createdAt (PUT у json-server заменяет весь ресурс)
+  return api.patch<Template>(`/templates/${id}`, {
     ...data,
     tags,
     updatedAt: new Date().toISOString(),
