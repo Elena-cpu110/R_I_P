@@ -1,0 +1,72 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "demo@example.com",
+      "name": "Демо Пользователь",
+      "password": "demo123"
+    }
+  ],
+  "templates": [
+    {
+      "id": "1",
+      "title": "Chain-of-Thought промпт",
+      "description": "Шаблон для пошагового рассуждения модели",
+      "content": "## Задача\nРеши задачу пошагово.\n\n→ Сначала проанализируй входные данные\n→ Затем составь план\n→ Выполни каждый шаг\n\nПеременная: {{task}}\n\n<output>\nФинальный ответ\n</output>",
+      "category": "reasoning",
+      "tags": ["chain-of-thought", "reasoning"],
+      "isPublic": true,
+      "authorId": "1",
+      "authorName": "Демо Пользователь",
+      "createdAt": "2026-01-15T10:00:00.000Z",
+      "updatedAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "Few-Shot классификация",
+      "description": "Классификация текста с примерами",
+      "content": "Классифицируй текст по категориям.\n\nПримеры:\n\"key\": \"positive\", \"value\": \"Отличный продукт!\"\n\"key\": \"negative\", \"value\": \"Плохое качество\"\n\nТекст: {{text}}\n\n+++Format\nJSON\n+++",
+      "category": "classification",
+      "tags": ["few-shot", "classification"],
+      "isPublic": true,
+      "authorId": "1",
+      "authorName": "Демо Пользователь",
+      "createdAt": "2026-01-20T14:30:00.000Z",
+      "updatedAt": "2026-01-20T14:30:00.000Z"
+    }
+  ],
+  "techniques": [
+    {
+      "id": "1",
+      "title": "Chain-of-Thought (CoT)",
+      "description": "Техника пошагового рассуждения для улучшения качества ответов LLM",
+      "content": "## Chain-of-Thought\n\nПопросите модель рассуждать пошагово перед выдачей финального ответа.\n\n→ Анализ → План → Решение\n\nПример: \"Давайте решим это шаг за шагом...\"",
+      "category": "reasoning",
+      "difficulty": "beginner"
+    },
+    {
+      "id": "2",
+      "title": "Few-Shot Learning",
+      "description": "Предоставление примеров для обучения модели в контексте",
+      "content": "## Few-Shot Learning\n\nПредоставьте 2-5 примеров желаемого формата ответа.\n\n\"key\": \"input\", \"value\": \"output\"\n\nМодель обобщит паттерн на новые данные.",
+      "category": "learning",
+      "difficulty": "beginner"
+    },
+    {
+      "id": "3",
+      "title": "Role Prompting",
+      "description": "Назначение модели конкретной роли или экспертизы",
+      "content": "## Role Prompting\n\nТы — эксперт в области {{domain}} с 10-летним опытом.\n\nCAPS: ВАЖНО следовать профессиональным стандартам.\n\n∈ Используй терминологию области",
+      "category": "persona",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "4",
+      "title": "Tree of Thoughts",
+      "description": "Исследование нескольких путей рассуждения параллельно",
+      "content": "## Tree of Thoughts\n\n∩ Рассмотри несколько подходов\n∪ Объедини лучшие идеи\n¬ Отвергни слабые решения\n⊕ Выбери оптимальный путь",
+      "category": "reasoning",
+      "difficulty": "advanced"
+    }
+  ]
+}

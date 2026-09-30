@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.syntax-highlight .syntax-heading {
+  color: #7c3aed;
+  font-weight: 700;
+}
+
+.syntax-highlight .syntax-separator {
+  color: #9ca3af;
+}
+
+.syntax-highlight .syntax-arrow {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.syntax-highlight .syntax-xml {
+  color: #dc2626;
+}
+
+.syntax-highlight .syntax-variable {
+  color: #059669;
+  font-weight: 600;
+}
+
+.syntax-highlight .syntax-caps {
+  color: #d97706;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.syntax-highlight .syntax-metaglyph {
+  color: #7c3aed;
+  font-weight: 700;
+}
+
+.syntax-highlight .syntax-code {
+  color: #0891b2;
+  background: #ecfeff;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.syntax-highlight .syntax-json {
+  color: #ca8a04;
+}
+
+.syntax-highlight .syntax-decorator {
+  color: #db2777;
+  font-weight: 600;
+}
+
+.syntax-highlight .syntax-text {
+  color: #374151;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 100;
+  padding: 8px 16px;
+  background: #4f46e5;
+  color: white;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
